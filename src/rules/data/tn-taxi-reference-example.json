@@ -1,0 +1,89 @@
+{
+  "id": "tn-taxi-reference-example",
+  "schemaVersion": "1.0",
+  "ruleVersion": "example-1.0",
+  "titleEn": "Call / Metered Taxi — Example Reference Schedule (NOT an official G.O.)",
+  "titleTa": "கால் / மீட்டர் டாக்ஸி — எடுத்துக்காட்டு குறிப்பு அட்டவணை (அரசாணை அல்ல)",
+  "vehicleType": "metered_taxi",
+  "zones": ["chennai_metro", "tamil_nadu_districts"],
+  "currency": "INR",
+  "hasFixedTariff": false,
+  "source": {
+    "authority": "Reference Example (no single statewide G.O. tariff verified in this session)",
+    "notificationNumber": "EXAMPLE-REFERENCE-ONLY",
+    "issueDate": "2026-12-23",
+    "effectiveFrom": "2026-01-01",
+    "effectiveTo": null,
+    "sourceUrl": "https://tnsta.gov.in",
+    "retrievalDate": "2026-12-23",
+    "lastVerifiedDate": "2026-12-23",
+    "verificationStatus": "needs_verification",
+    "isExample": true,
+    "supersedes": null,
+    "notes": "Private call taxis and radio taxis publish operator rate cards (hatchback/sedan/SUV). Always confirm the operator's printed or digital tariff before starting the trip. This file provides an editable reference example only.",
+    "ambiguities": [
+      "No single uniform statewide Tamil Nadu G.O. tariff table for AC sedan/SUV call taxis was verified from tnsta.gov.in during build.",
+      "Minimum km package (e.g., 4 km base), AC surcharge, and driver batta vary by operator."
+    ],
+    "sourceConflicts": []
+  },
+  "distanceSlabs": [
+    {
+      "fromKm": 0,
+      "toKm": 4,
+      "flatFare": 100,
+      "perKmRate": null,
+      "labelKey": "fare.slab.minimumExample"
+    },
+    {
+      "fromKm": 4,
+      "toKm": null,
+      "flatFare": null,
+      "perKmRate": 18,
+      "labelKey": "fare.slab.additionalKmExample"
+    }
+  ],
+  "waiting": {
+    "freeMinutes": 10,
+    "blockMinutes": 1,
+    "chargePerBlock": 2,
+    "roundPartialBlock": "exact",
+    "note": "Example operator pattern: check operator card."
+  },
+  "night": {
+    "enabled": true,
+    "startHour": 22,
+    "startMinute": 0,
+    "endHour": 5,
+    "endMinute": 0,
+    "multiplier": 1.25,
+    "flatSurcharge": 0,
+    "appliesToWaiting": false,
+    "note": "Example night multiplier; operators vary between flat surcharge and percentage."
+  },
+  "luggage": {
+    "personalBaggageFree": true,
+    "freeAllowanceDescription": "Standard boot luggage included in most sedans.",
+    "heavyExtraPerItem": 0,
+    "note": "Confirm oversized baggage rules with operator."
+  },
+  "returnCharge": {
+    "applicable": true,
+    "thresholdKm": 25,
+    "multiplierOnExcessKm": 1,
+    "note": "Outstation / beyond-city-limit trips commonly include an empty-return or minimum-km rule if agreed before departure."
+  },
+  "tollHandling": {
+    "includedInBase": false,
+    "note": "Actual FASTag / toll receipts are extra."
+  },
+  "parkingHandling": {
+    "includedInBase": false,
+    "note": "Actual airport/mall/station parking receipts are extra."
+  },
+  "rounding": {
+    "mode": "nearest",
+    "increment": 1,
+    "note": "Nearest ₹1."
+  }
+}

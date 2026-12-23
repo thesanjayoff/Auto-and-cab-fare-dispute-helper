@@ -1,0 +1,82 @@
+{
+  "id": "morth-mvag-2025",
+  "schemaVersion": "1.0",
+  "ruleVersion": "2025.07.01",
+  "titleEn": "App-Based Cab — MoRTH Aggregator Guidelines 2025 (Context Only)",
+  "titleTa": "ஆப் டாக்ஸி — மத்திய ஒருங்கிணைப்பாளர் வழிகாட்டுதல் 2025 (தகவல் மட்டும்)",
+  "vehicleType": "app_cab",
+  "zones": ["chennai_metro", "tamil_nadu_districts"],
+  "currency": "INR",
+  "hasFixedTariff": false,
+  "source": {
+    "authority": "Ministry of Road Transport and Highways (MoRTH), Government of India",
+    "notificationNumber": "Motor Vehicles Aggregator Guidelines, 2025 (MVAG 2025)",
+    "issueDate": "2025-07-01",
+    "effectiveFrom": "2025-07-01",
+    "effectiveTo": null,
+    "sourceUrl": "https://morth.gov.in",
+    "retrievalDate": "2026-12-23",
+    "lastVerifiedDate": "2026-12-23",
+    "verificationStatus": "secondary_verified",
+    "isExample": false,
+    "supersedes": "Motor Vehicle Aggregator Guidelines, 2020",
+    "notes": "App-based cabs do NOT have a single fixed meter schedule in Tamil Nadu. Use the App Cab Bill Checker to verify receipt arithmetic and compare distance/time with the route estimate.",
+    "ambiguities": [
+      "Under Section 93 of the Motor Vehicles Act, states must formally adopt or frame state-specific aggregator rules. Check whether Tamil Nadu has notified final state aggregator rules."
+    ],
+    "sourceConflicts": []
+  },
+  "distanceSlabs": [],
+  "waiting": {
+    "freeMinutes": 0,
+    "blockMinutes": 1,
+    "chargePerBlock": 0,
+    "roundPartialBlock": "exact",
+    "note": "Set per trip on the operator's upfront receipt."
+  },
+  "night": {
+    "enabled": false,
+    "startHour": 22,
+    "startMinute": 0,
+    "endHour": 5,
+    "endMinute": 0,
+    "multiplier": 1,
+    "flatSurcharge": 0,
+    "appliesToWaiting": false,
+    "note": "Dynamic pricing is displayed upfront by the aggregator app."
+  },
+  "luggage": {
+    "personalBaggageFree": true,
+    "freeAllowanceDescription": "As specified in operator terms.",
+    "heavyExtraPerItem": 0,
+    "note": "Check operator support page."
+  },
+  "returnCharge": {
+    "applicable": false,
+    "thresholdKm": null,
+    "multiplierOnExcessKm": null,
+    "note": "For intercity/outstation trips, operators quote full package terms upfront."
+  },
+  "tollHandling": {
+    "includedInBase": false,
+    "note": "Tolls and state taxes are itemized separately on most receipts."
+  },
+  "parkingHandling": {
+    "includedInBase": false,
+    "note": "Airport/parking pickup charges appear as line items."
+  },
+  "rounding": {
+    "mode": "nearest",
+    "increment": 1,
+    "note": "Operators typically round final invoice to nearest ₹1."
+  },
+  "aggregatorGuidance": {
+    "minDynamicFactor": 0.5,
+    "maxDynamicFactor": 2.0,
+    "driverPayoutOwnVehicleMinPct": 80,
+    "driverPayoutFleetVehicleMinPct": 60,
+    "cancellationFeeMaxPct": 10,
+    "cancellationFeeCapInr": 100,
+    "adoptedByState": false
+  }
+}

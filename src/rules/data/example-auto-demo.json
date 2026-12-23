@@ -1,0 +1,93 @@
+{
+  "id": "example-auto-demo",
+  "schemaVersion": "1.0",
+  "ruleVersion": "demo-0.1",
+  "titleEn": "DEMO EXAMPLE ONLY — Fictional Auto Rule (Not Real Rates)",
+  "titleTa": "மாதிரி எடுத்துக்காட்டு மட்டும் — கற்பனை ஆட்டோ விதி (உண்மை கட்டணம் அல்ல)",
+  "vehicleType": "auto",
+  "zones": ["demo_city"],
+  "currency": "INR",
+  "hasFixedTariff": true,
+  "source": {
+    "authority": "Fictional Demo Data (for testing and offline walkthroughs only)",
+    "notificationNumber": "DEMO-EXAMPLE-000",
+    "issueDate": "2026-01-01",
+    "effectiveFrom": "2026-01-01",
+    "effectiveTo": null,
+    "sourceUrl": "https://example.org/demo-rule-not-real",
+    "retrievalDate": "2026-12-23",
+    "lastVerifiedDate": "2026-12-23",
+    "verificationStatus": "example_only",
+    "isExample": true,
+    "supersedes": null,
+    "notes": "Fictional rule file included strictly to satisfy demo-mode testing. Never use for real fare discussions.",
+    "ambiguities": ["Not a real government order."],
+    "sourceConflicts": []
+  },
+  "distanceSlabs": [
+    {
+      "fromKm": 0,
+      "toKm": 2,
+      "flatFare": 40,
+      "perKmRate": null,
+      "labelKey": "fare.slab.minimumExample"
+    },
+    {
+      "fromKm": 2,
+      "toKm": 10,
+      "flatFare": null,
+      "perKmRate": 20,
+      "labelKey": "fare.slab.additionalKmExample"
+    },
+    {
+      "fromKm": 10,
+      "toKm": null,
+      "flatFare": null,
+      "perKmRate": 22,
+      "labelKey": "fare.slab.longDistanceExample"
+    }
+  ],
+  "waiting": {
+    "freeMinutes": 5,
+    "blockMinutes": 5,
+    "chargePerBlock": 5,
+    "roundPartialBlock": "ceil",
+    "note": "Demo only: 5 min free, then ₹5 per started 5-min block."
+  },
+  "night": {
+    "enabled": true,
+    "startHour": 22,
+    "startMinute": 0,
+    "endHour": 5,
+    "endMinute": 0,
+    "multiplier": 1.5,
+    "flatSurcharge": 0,
+    "appliesToWaiting": false,
+    "note": "Demo only."
+  },
+  "luggage": {
+    "personalBaggageFree": true,
+    "freeAllowanceDescription": "Demo personal bag allowance.",
+    "heavyExtraPerItem": 10,
+    "note": "Demo only."
+  },
+  "returnCharge": {
+    "applicable": true,
+    "thresholdKm": 15,
+    "multiplierOnExcessKm": 0.5,
+    "note": "Demo only: 50% return factor beyond 15 km."
+  },
+  "tollHandling": {
+    "includedInBase": false,
+    "note": "Demo toll note."
+  },
+  "parkingHandling": {
+    "includedInBase": false,
+    "note": "Demo parking note."
+  },
+  "rounding": {
+    "mode": "ceil",
+    "increment": 1,
+    "note": "Demo ceiling to ₹1."
+  }
+}

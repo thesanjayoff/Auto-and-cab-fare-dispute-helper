@@ -1,0 +1,131 @@
+{
+  "id": "tn-airport-prepaid-reference",
+  "schemaVersion": "1.0",
+  "ruleVersion": "2026-ref-maa",
+  "titleEn": "Chennai Airport (MAA) Prepaid Taxi — Reference Zone Guide",
+  "titleTa": "சென்னை விமான நிலைய ப்ரீபெய்டு டாக்ஸி — மண்டலக் குறிப்பு",
+  "vehicleType": "airport_prepaid",
+  "zones": ["airport_maa"],
+  "currency": "INR",
+  "hasFixedTariff": false,
+  "source": {
+    "authority": "Chennai International Airport Prepaid Counter (reference ranges — verify live counter board)",
+    "notificationNumber": "MAA-PREPAID-REFERENCE-CHECK-COUNTER",
+    "issueDate": "2026-12-23",
+    "effectiveFrom": "2026-01-01",
+    "effectiveTo": null,
+    "sourceUrl": "https://www.aai.aero/en/airports/chennai",
+    "retrievalDate": "2026-12-23",
+    "lastVerifiedDate": "2026-12-23",
+    "verificationStatus": "needs_verification",
+    "isExample": false,
+    "supersedes": null,
+    "notes": "Chennai Airport T1/T2 prepaid taxis use fixed destination zones paid upfront at the official arrival-hall counter with a printed receipt. Always rely on the live counter tariff board rather than estimates.",
+    "ambiguities": [
+      "Exact rupee amounts differ between Hatchback/Sedan/SUV and may be revised by airport/RTO committees without notice.",
+      "Night surcharge start time (11 PM vs Midnight) depends on the counter operator."
+    ],
+    "sourceConflicts": []
+  },
+  "distanceSlabs": [
+    {
+      "fromKm": 0,
+      "toKm": 10,
+      "flatFare": 400,
+      "perKmRate": null,
+      "labelKey": "fare.slab.airportZoneApprox"
+    },
+    {
+      "fromKm": 10,
+      "toKm": null,
+      "flatFare": null,
+      "perKmRate": 22,
+      "labelKey": "fare.slab.additionalKmExample"
+    }
+  ],
+  "waiting": {
+    "freeMinutes": 15,
+    "blockMinutes": 1,
+    "chargePerBlock": 0,
+    "roundPartialBlock": "exact",
+    "note": "Prepaid zone tickets do not run a waiting meter for normal traffic."
+  },
+  "night": {
+    "enabled": true,
+    "startHour": 23,
+    "startMinute": 0,
+    "endHour": 5,
+    "endMinute": 0,
+    "multiplier": 1,
+    "flatSurcharge": 200,
+    "appliesToWaiting": false,
+    "note": "Typical counter night surcharge band is ₹150–₹250; verify receipt."
+  },
+  "luggage": {
+    "personalBaggageFree": true,
+    "freeAllowanceDescription": "Standard air travel luggage up to vehicle boot capacity.",
+    "heavyExtraPerItem": 0,
+    "note": "Verify oversized item fee at counter."
+  },
+  "returnCharge": {
+    "applicable": false,
+    "thresholdKm": null,
+    "multiplierOnExcessKm": null,
+    "note": "Not applicable to prepaid zone drops inside city zones."
+  },
+  "tollHandling": {
+    "includedInBase": true,
+    "note": "Check printed prepaid slip to confirm whether toll/airport pickup fee is already included."
+  },
+  "parkingHandling": {
+    "includedInBase": true,
+    "note": "Airport entry/parking fee is normally handled on the counter slip."
+  },
+  "rounding": {
+    "mode": "nearest",
+    "increment": 10,
+    "note": "Prepaid counters typically round to ₹10."
+  },
+  "prepaidZones": [
+    {
+      "zoneId": "maa-guindy",
+      "nameEn": "Guindy / Saidapet / Alandur",
+      "nameTa": "கிண்டி / சைதாப்பேட்டை / ஆலந்தூர்",
+      "approxKm": 8,
+      "lowFareInr": 300,
+      "highFareInr": 500,
+      "nightSurchargeLowInr": 150,
+      "nightSurchargeHighInr": 250
+    },
+    {
+      "zoneId": "maa-adyar-tnagar",
+      "nameEn": "Adyar / T. Nagar / Mylapore",
+      "nameTa": "அடையாறு / தி.நகர் / மயிலாப்பூர்",
+      "approxKm": 13,
+      "lowFareInr": 400,
+      "highFareInr": 650,
+      "nightSurchargeLowInr": 150,
+      "nightSurchargeHighInr": 250
+    },
+    {
+      "zoneId": "maa-central-egmore",
+      "nameEn": "Chennai Central / Egmore / Anna Nagar",
+      "nameTa": "சென்னை சென்ட்ரல் / எழும்பூர் / அண்ணா நகர்",
+      "approxKm": 20,
+      "lowFareInr": 500,
+      "highFareInr": 850,
+      "nightSurchargeLowInr": 150,
+      "nightSurchargeHighInr": 250
+    },
+    {
+      "zoneId": "maa-omr-tambaram",
+      "nameEn": "Tambaram / OMR Sholinganallur",
+      "nameTa": "தாம்பரம் / ஓ.எம்.ஆர் சோழிங்கநல்லூர்",
+      "approxKm": 18,
+      "lowFareInr": 550,
+      "highFareInr": 950,
+      "nightSurchargeLowInr": 150,
+      "nightSurchargeHighInr": 250
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "tn-auto-2013-go611",
+  "schemaVersion": "1.0",
+  "ruleVersion": "2013.08.25",
+  "titleEn": "Chennai Auto-Rickshaw Fare — Historical (G.O. Ms. No. 611)",
+  "titleTa": "சென்னை ஆட்டோ கட்டணம் — பழைய விதி (அரசாணை எண் 611)",
+  "vehicleType": "auto",
+  "zones": ["chennai_metro"],
+  "currency": "INR",
+  "hasFixedTariff": true,
+  "source": {
+    "authority": "Government of Tamil Nadu, Home (Transport-V) Department",
+    "notificationNumber": "G.O. (Ms) No. 611",
+    "issueDate": "2013-08-25",
+    "effectiveFrom": "2013-08-25",
+    "effectiveTo": "2026-10-26",
+    "sourceUrl": "https://tnsta.gov.in",
+    "retrievalDate": "2026-12-23",
+    "lastVerifiedDate": "2026-12-23",
+    "verificationStatus": "secondary_verified",
+    "isExample": false,
+    "supersedes": null,
+    "notes": "Historical order superseded on 27 Oct 2026 by G.O. (Ms) No. 366. Retained so trips prior to 27 Oct 2026 and legacy meter readings can be checked accurately.",
+    "ambiguities": [
+      "Direct Gazette PDF URL for 2013 order was not re-downloaded; rates cross-checked across official references and superseded notice."
+    ],
+    "sourceConflicts": [
+      {
+        "topic": "Government Order number",
+        "secondaryClaim": "Several blog posts and user references cite 'G.O. Ms. No. 631' for the 2013 Chennai auto revision.",
+        "officialText": "The official 2013 Home (Transport) order number is G.O. (Ms) No. 611, dated 25 August 2013.",
+        "resolution": "Recorded as G.O. (Ms) No. 611; conflict logged for transparency."
+      }
+    ]
+  },
+  "distanceSlabs": [
+    {
+      "fromKm": 0,
+      "toKm": 1.8,
+      "flatFare": 25,
+      "perKmRate": null,
+      "labelKey": "fare.slab.minimum"
+    },
+    {
+      "fromKm": 1.8,
+      "toKm": null,
+      "flatFare": null,
+      "perKmRate": 12,
+      "labelKey": "fare.slab.additionalKm"
+    }
+  ],
+  "waiting": {
+    "freeMinutes": 0,
+    "blockMinutes": 5,
+    "chargePerBlock": 3.5,
+    "roundPartialBlock": "exact",
+    "note": "₹3.50 for every 5 minutes (₹0.70/min equivalent)."
+  },
+  "night": {
+    "enabled": true,
+    "startHour": 23,
+    "startMinute": 0,
+    "endHour": 5,
+    "endMinute": 0,
+    "multiplier": 1.5,
+    "flatSurcharge": 0,
+    "appliesToWaiting": true,
+    "note": "50% extra between 11:00 PM and 5:00 AM."
+  },
+  "luggage": {
+    "personalBaggageFree": true,
+    "freeAllowanceDescription": "Personal hand luggage accompanying the passenger is free.",
+    "heavyExtraPerItem": 0,
+    "note": "Commercial heavy cargo subject to permit limits."
+  },
+  "returnCharge": {
+    "applicable": false,
+    "thresholdKm": null,
+    "multiplierOnExcessKm": null,
+    "note": "Not applicable to standard metered city rides."
+  },
+  "tollHandling": {
+    "includedInBase": false,
+    "note": "Separate actual toll receipts if applicable."
+  },
+  "parkingHandling": {
+    "includedInBase": false,
+    "note": "Separate actual parking receipts if applicable."
+  },
+  "rounding": {
+    "mode": "nearest",
+    "increment": 1,
+    "note": "Rounded to nearest ₹1."
+  },
+  "workedExamples": [
+    {
+      "id": "go611-min-day",
+      "description": "Minimum 1.8 km daytime (2013 order)",
+      "distanceKm": 1.8,
+      "waitingMinutes": 0,
+      "isNight": false,
+      "expectedTotalInr": 25,
+      "source": "G.O. (Ms) No. 611"
+    },
+    {
+      "id": "go611-4.8km-day",
+      "description": "4.8 km daytime (25 + 3 * 12)",
+      "distanceKm": 4.8,
+      "waitingMinutes": 0,
+      "isNight": false,
+      "expectedTotalInr": 61,
+      "source": "Derived from G.O. (Ms) No. 611"
+    },
+    {
+      "id": "go611-4.8km-wait10-day",
+      "description": "4.8 km + 10 min wait (61 + 7)",
+      "distanceKm": 4.8,
+      "waitingMinutes": 10,
+      "isNight": false,
+      "expectedTotalInr": 68,
+      "source": "Derived from G.O. (Ms) No. 611"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "tn-auto-2014-go772",
+  "schemaVersion": "1.0",
+  "ruleVersion": "2014.10.16",
+  "titleEn": "Tamil Nadu Districts Auto Fare — Historical (G.O. Ms. No. 772)",
+  "titleTa": "தமிழ்நாடு மாவட்ட ஆட்டோ கட்டணம் — பழைய விதி (அரசாணை எண் 772)",
+  "vehicleType": "auto",
+  "zones": ["tamil_nadu_districts"],
+  "currency": "INR",
+  "hasFixedTariff": true,
+  "source": {
+    "authority": "Government of Tamil Nadu, Home (Transport-III) Department",
+    "notificationNumber": "G.O. (Ms) No. 772 (No. II(2)/HO/607(b)/2014)",
+    "issueDate": "2014-10-16",
+    "effectiveFrom": "2014-10-16",
+    "effectiveTo": "2026-10-26",
+    "sourceUrl": "https://www.stationeryprinting.tn.gov.in",
+    "retrievalDate": "2026-12-23",
+    "lastVerifiedDate": "2026-12-23",
+    "verificationStatus": "secondary_verified",
+    "isExample": false,
+    "supersedes": null,
+    "notes": "Extended the 2013 Chennai auto fare framework to Coimbatore and other districts across Tamil Nadu. Superseded on 27 Oct 2026 by G.O. (Ms) No. 366.",
+    "ambiguities": [
+      "Some local news outlets refer to the Gazette notification suffix '607(b)' as 'G.O. 607'."
+    ],
+    "sourceConflicts": [
+      {
+        "topic": "Order number vs Gazette suffix",
+        "secondaryClaim": "Sometimes cited as G.O. Ms. No. 607 (16 Oct 2014).",
+        "officialText": "G.O. (Ms) No. 772, Gazette notification No. II(2)/HO/607(b)/2014.",
+        "resolution": "Both identifiers recorded; G.O. (Ms) No. 772 is the order number."
+      }
+    ]
+  },
+  "distanceSlabs": [
+    {
+      "fromKm": 0,
+      "toKm": 1.8,
+      "flatFare": 25,
+      "perKmRate": null,
+      "labelKey": "fare.slab.minimum"
+    },
+    {
+      "fromKm": 1.8,
+      "toKm": null,
+      "flatFare": null,
+      "perKmRate": 12,
+      "labelKey": "fare.slab.additionalKm"
+    }
+  ],
+  "waiting": {
+    "freeMinutes": 0,
+    "blockMinutes": 5,
+    "chargePerBlock": 3.5,
+    "roundPartialBlock": "exact",
+    "note": "₹3.50 for every 5 minutes."
+  },
+  "night": {
+    "enabled": true,
+    "startHour": 23,
+    "startMinute": 0,
+    "endHour": 5,
+    "endMinute": 0,
+    "multiplier": 1.5,
+    "flatSurcharge": 0,
+    "appliesToWaiting": true,
+    "note": "50% extra between 11:00 PM and 5:00 AM."
+  },
+  "luggage": {
+    "personalBaggageFree": true,
+    "freeAllowanceDescription": "Personal baggage accompanying passenger.",
+    "heavyExtraPerItem": 0,
+    "note": "Verify local district permit rules for heavy goods."
+  },
+  "returnCharge": {
+    "applicable": false,
+    "thresholdKm": null,
+    "multiplierOnExcessKm": null,
+    "note": "City/municipal limits do not include an automatic return charge."
+  },
+  "tollHandling": {
+    "includedInBase": false,
+    "note": "Separate actual tolls."
+  },
+  "parkingHandling": {
+    "includedInBase": false,
+    "note": "Separate actual parking charges."
+  },
+  "rounding": {
+    "mode": "nearest",
+    "increment": 1,
+    "note": "Nearest ₹1."
+  },
+  "workedExamples": [
+    {
+      "id": "go772-min",
+      "description": "Minimum 1.8 km daytime (2014 districts order)",
+      "distanceKm": 1.8,
+      "waitingMinutes": 0,
+      "isNight": false,
+      "expectedTotalInr": 25,
+      "source": "G.O. (Ms) No. 772"
+    }
+  ]
+}

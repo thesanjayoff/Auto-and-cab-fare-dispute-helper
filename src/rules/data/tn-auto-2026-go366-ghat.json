@@ -1,0 +1,108 @@
+{
+  "id": "tn-auto-2026-go366-ghat",
+  "schemaVersion": "1.0",
+  "ruleVersion": "2026.10.27-ghat",
+  "titleEn": "Tamil Nadu Auto-Rickshaw Fare — Ghat / Hill Roads (G.O. Ms. No. 366)",
+  "titleTa": "தமிழ்நாடு ஆட்டோ கட்டணம் — மலைப் பாதை (அரசாணை எண் 366)",
+  "vehicleType": "auto",
+  "zones": ["ghat_road"],
+  "currency": "INR",
+  "hasFixedTariff": true,
+  "source": {
+    "authority": "Government of Tamil Nadu, Home (Transport-I) Department",
+    "notificationNumber": "G.O. (Ms) No. 366 (Gazette Extraordinary No. 466, Part II—Section 2)",
+    "issueDate": "2026-10-27",
+    "effectiveFrom": "2026-10-27",
+    "effectiveTo": null,
+    "sourceUrl": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/466_Ex_II_2_2026.pdf",
+    "retrievalDate": "2026-12-23",
+    "lastVerifiedDate": "2026-12-23",
+    "verificationStatus": "verified_gazette",
+    "isExample": false,
+    "supersedes": null,
+    "notes": "Ghat / hill road tariff is 1.2x of the standard minimum and per-km fare.",
+    "ambiguities": [
+      "Verify whether mixed plain + ghat trips split distance proportionally at the hill checkpost."
+    ],
+    "sourceConflicts": []
+  },
+  "distanceSlabs": [
+    {
+      "fromKm": 0,
+      "toKm": 1.8,
+      "flatFare": 60,
+      "perKmRate": null,
+      "labelKey": "fare.slab.minimumGhat"
+    },
+    {
+      "fromKm": 1.8,
+      "toKm": null,
+      "flatFare": null,
+      "perKmRate": 30,
+      "labelKey": "fare.slab.additionalKmGhat"
+    }
+  ],
+  "waiting": {
+    "freeMinutes": 0,
+    "blockMinutes": 1,
+    "chargePerBlock": 1,
+    "roundPartialBlock": "exact",
+    "note": "₹1 per minute waiting charge under G.O. (Ms) No. 366."
+  },
+  "night": {
+    "enabled": true,
+    "startHour": 22,
+    "startMinute": 0,
+    "endHour": 5,
+    "endMinute": 0,
+    "multiplier": 1.5,
+    "flatSurcharge": 0,
+    "appliesToWaiting": true,
+    "note": "1.5x regular ghat day fare between 10:00 PM and 5:00 AM."
+  },
+  "luggage": {
+    "personalBaggageFree": true,
+    "freeAllowanceDescription": "Personal baggage carried by passengers.",
+    "heavyExtraPerItem": 0,
+    "note": "Verify local hill-station RTO guidelines for heavy luggage."
+  },
+  "returnCharge": {
+    "applicable": false,
+    "thresholdKm": null,
+    "multiplierOnExcessKm": null,
+    "note": "Confirm local stand rules for one-way uphill/downhill trips."
+  },
+  "tollHandling": {
+    "includedInBase": false,
+    "note": "Hill entry fees / tolls are separate with receipt."
+  },
+  "parkingHandling": {
+    "includedInBase": false,
+    "note": "Separate where applicable."
+  },
+  "rounding": {
+    "mode": "nearest",
+    "increment": 1,
+    "note": "Rounded to nearest ₹1 for display."
+  },
+  "workedExamples": [
+    {
+      "id": "go366-ghat-min",
+      "description": "Minimum 1.8 km ghat road daytime",
+      "distanceKm": 1.8,
+      "waitingMinutes": 0,
+      "isNight": false,
+      "expectedTotalInr": 60,
+      "source": "G.O. (Ms) No. 366 ghat minimum"
+    },
+    {
+      "id": "go366-ghat-3.8km",
+      "description": "3.8 km ghat road daytime (60 + 2 * 30)",
+      "distanceKm": 3.8,
+      "waitingMinutes": 0,
+      "isNight": false,
+      "expectedTotalInr": 120,
+      "source": "Derived from G.O. (Ms) No. 366 ghat formula"
+    }
+  ]
+}

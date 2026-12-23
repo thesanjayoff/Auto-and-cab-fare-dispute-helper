@@ -1,0 +1,142 @@
+{
+  "id": "tn-auto-2026-go366",
+  "schemaVersion": "1.0",
+  "ruleVersion": "2026.10.27",
+  "titleEn": "Tamil Nadu Auto-Rickshaw Fare (G.O. Ms. No. 366)",
+  "titleTa": "தமிழ்நாடு ஆட்டோ கட்டணம் (அரசாணை எண் 366)",
+  "vehicleType": "auto",
+  "zones": ["chennai_metro", "tamil_nadu_districts", "railway_station"],
+  "currency": "INR",
+  "hasFixedTariff": true,
+  "source": {
+    "authority": "Government of Tamil Nadu, Home (Transport-I) Department",
+    "notificationNumber": "G.O. (Ms) No. 366 (Gazette Extraordinary No. 466, Part II—Section 2)",
+    "issueDate": "2026-10-27",
+    "effectiveFrom": "2026-10-27",
+    "effectiveTo": null,
+    "sourceUrl": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/466_Ex_II_2_2026.pdf",
+    "retrievalDate": "2026-12-23",
+    "lastVerifiedDate": "2026-12-23",
+    "verificationStatus": "verified_gazette",
+    "isExample": false,
+    "supersedes": "tn-auto-2013-go611, tn-auto-2014-go772",
+    "notes": "First statewide auto-rickshaw fare revision in 13 years under Section 67(1) of the Motor Vehicles Act, 1988. A 6-month meter recalibration window was notified; interim fares must be shown using the official conversion chart.",
+    "ambiguities": [
+      "Free initial waiting minutes (if any) are not separately itemized in secondary summaries; confirm exact wording inside the full Gazette PDF.",
+      "Meter rounding increment (e.g., nearest ₹1 vs ₹0.50) may vary across older recalibrated digital meters.",
+      "Extra luggage charges for oversized commercial goods are governed by permit rules rather than a flat rupee table in summaries."
+    ],
+    "sourceConflicts": [
+      {
+        "topic": "Waiting charge structure",
+        "secondaryClaim": "Some older web pages and blogs still list ₹3.50 per 5 minutes from the 2013 order.",
+        "officialText": "G.O. (Ms) No. 366 (27 Oct 2026) sets waiting charges at ₹1 per minute.",
+        "resolution": "Official 2026 order governs trips on or after 2026-10-27; legacy 2013/2014 orders remain archived for historical trips."
+      },
+      {
+        "topic": "Night fare window start time",
+        "secondaryClaim": "Several portals still cite 11:00 PM to 5:00 AM.",
+        "officialText": "G.O. (Ms) No. 366 shifts the night fare window to 10:00 PM to 5:00 AM at 1.5x regular day fare.",
+        "resolution": "Use 22:00–05:00 for trips on or after 2026-10-27 and 23:00–05:00 for historical trips."
+      }
+    ]
+  },
+  "distanceSlabs": [
+    {
+      "fromKm": 0,
+      "toKm": 1.8,
+      "flatFare": 50,
+      "perKmRate": null,
+      "labelKey": "fare.slab.minimum"
+    },
+    {
+      "fromKm": 1.8,
+      "toKm": null,
+      "flatFare": null,
+      "perKmRate": 25,
+      "labelKey": "fare.slab.additionalKm"
+    }
+  ],
+  "waiting": {
+    "freeMinutes": 0,
+    "blockMinutes": 1,
+    "chargePerBlock": 1,
+    "roundPartialBlock": "exact",
+    "note": "₹1 per minute of waiting / detention under G.O. (Ms) No. 366."
+  },
+  "night": {
+    "enabled": true,
+    "startHour": 22,
+    "startMinute": 0,
+    "endHour": 5,
+    "endMinute": 0,
+    "multiplier": 1.5,
+    "flatSurcharge": 0,
+    "appliesToWaiting": true,
+    "note": "1.5x regular day fare (50% extra) between 10:00 PM and 5:00 AM."
+  },
+  "luggage": {
+    "personalBaggageFree": true,
+    "freeAllowanceDescription": "Reasonable personal hand luggage accompanying the passenger is treated as included.",
+    "heavyExtraPerItem": 0,
+    "note": "No separate flat extra charge encoded here; verify permit terms for bulky cargo."
+  },
+  "returnCharge": {
+    "applicable": false,
+    "thresholdKm": null,
+    "multiplierOnExcessKm": null,
+    "note": "Standard city metered auto trips do not include an automatic return charge; negotiate transparently before boarding for out-of-limit trips."
+  },
+  "tollHandling": {
+    "includedInBase": false,
+    "note": "Actual applicable tolls (if taken with rider consent) are separate from meter distance fare."
+  },
+  "parkingHandling": {
+    "includedInBase": false,
+    "note": "Actual station/airport parking receipts (if any) are separate."
+  },
+  "rounding": {
+    "mode": "nearest",
+    "increment": 1,
+    "note": "Rounded to nearest ₹1 for display; digital meters may round differently."
+  },
+  "meterRecalibrationNote": "During the 6-month recalibration period following 27 Oct 2026, vehicles with legacy meters must carry and display the official STA conversion chart.",
+  "workedExamples": [
+    {
+      "id": "go366-min-day",
+      "description": "Minimum distance 1.8 km daytime, no waiting",
+      "distanceKm": 1.8,
+      "waitingMinutes": 0,
+      "isNight": false,
+      "expectedTotalInr": 50,
+      "source": "G.O. (Ms) No. 366 base minimum"
+    },
+    {
+      "id": "go366-5km-day",
+      "description": "5.0 km daytime, no waiting (50 + 3.2 * 25)",
+      "distanceKm": 5.0,
+      "waitingMinutes": 0,
+      "isNight": false,
+      "expectedTotalInr": 130,
+      "source": "Derived from G.O. (Ms) No. 366 formula"
+    },
+    {
+      "id": "go366-5km-wait-day",
+      "description": "5.0 km daytime + 10 min waiting (130 + 10)",
+      "distanceKm": 5.0,
+      "waitingMinutes": 10,
+      "isNight": false,
+      "expectedTotalInr": 140,
+      "source": "Derived from G.O. (Ms) No. 366 formula"
+    },
+    {
+      "id": "go366-5km-night",
+      "description": "5.0 km night (10 PM–5 AM), no waiting (130 * 1.5)",
+      "distanceKm": 5.0,
+      "waitingMinutes": 0,
+      "isNight": true,
+      "expectedTotalInr": 195,
+      "source": "Derived from G.O. (Ms) No. 366 night multiplier"
+    }
+  ]
+}
