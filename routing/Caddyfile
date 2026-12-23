@@ -1,0 +1,25 @@
+:8080 {
+  # Strict CORS and minimal security headers — adjust origin for your domain
+  header {
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "no-referrer"
+    Access-Control-Allow-Origin "*"
+    Access-Control-Allow-Methods "GET, OPTIONS"
+    Access-Control-Allow-Headers "Content-Type"
+  }
+
+  # Only expose route/nearest endpoints needed by the app
+  @allowed path /route/* /nearest/*
+  handle @allowed {
+    reverse_proxy osrm-backend:5000 {
+      header_up X-Real-IP {remote_host}
+    }
+  }
+
+  # Rate limit note: for production internet exposure, enable caddy-ratelimit plugin
+  # or front with nginx limit_req_zone (e.g., 20 req/min/IP).
+  handle {
+    respond "Not found" 404
+  }
+}

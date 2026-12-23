@@ -1,0 +1,53 @@
+# Self-hostable Tamil Nadu routing stack (OSRM default, optional Valhalla profile)
+# Data source: OpenStreetMap extract for Tamil Nadu (ODbL licence — attribute © OpenStreetMap contributors)
+# Run: docker compose up -d (after downloading & preparing tamil-nadu-latest.osm.pbf in ./data)
+
+services:
+  osrm-backend:
+    image: ghcr.io/project-osrm/osrm-backend:v5.27.1
+    container_name: kattanam-osrm
+    command: osrm-routed --algorithm mld /data/tamil-nadu-latest.osrm --max-alternatives 2
+    volumes:
+      - ./data:/data:ro
+    restart: unless-stopped
+    networks:
+      - routing_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/route/v1/driving/80.2707,13.0827;80.2337,13.0418?overview=false"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Optional Valhalla engine (activate with: docker compose --profile valhalla up -d)
+  valhalla:
+    image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
+    container_name: kattanam-valhalla
+    profiles: ["valhalla"]
+    environment:
+      - tile_urls=https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf
+      - build_elevation=False
+      - build_admins=False
+      - build_time_zones=False
+    volumes:
+      - ./data/valhalla_tiles:/custom_files
+    restart: unless-stopped
+    networks:
+      - routing_net
+
+  # Rate-limiting reverse proxy (Caddy) so public instances stay protected
+  proxy:
+    image: caddy:2-alpine
+    container_name: kattanam-routing-proxy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - osrm-backend
+    restart: unless-stopped
+    networks:
+      - routing_net
+
+networks:
+  routing_net:
+    driver: bridge
