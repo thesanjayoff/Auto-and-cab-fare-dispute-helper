@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.local
+.env.*.local
+*.log
+coverage
+.DS_Store
+Thumbs.db
+routing/data/*.osm.pbf
+routing/data/*.osrm*
+routing/data/*.tar
+routing/data/valhalla_tiles
+tmp
+*.tsbuildinfo

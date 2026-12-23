@@ -1,0 +1,38 @@
+{
+  "name": "kattanam-thunai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mobile-first fare estimator and neutral dispute helper for autos and cabs in Chennai and Tamil Nadu",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:rules": "tsx scripts/validate-rules.ts",
+    "diff:rules": "tsx scripts/diff-rules.ts",
+    "check:copy": "tsx scripts/check-copy.ts",
+    "eval:all": "tsx scripts/run-evaluation.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.1",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^3.2.1"
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Kattanam Thunai">
+  <rect width="128" height="128" fill="#0f4c5c" />
+  <rect x="26" y="38" width="76" height="52" rx="12" fill="#f8f7f3" />
+  <rect x="34" y="48" width="38" height="19" rx="4" fill="#162024" />
+  <circle cx="86" cy="57.5" r="8" fill="#d98a12" />
+  <rect x="34" y="74" width="60" height="7" rx="3.5" fill="#0f4c5c" opacity="0.22" />
+  <text x="53" y="62" font-family="sans-serif" font-size="12" font-weight="700" fill="#f7c85c" text-anchor="middle">₹</text>
+</svg>
